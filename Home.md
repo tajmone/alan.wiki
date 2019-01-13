@@ -18,14 +18,14 @@ Welcome to the (unofficial) Alan IF Wiki...
 # About This Wiki
 
 This is Tristano's personal Wiki on Alan Interactive Fiction Language v3.
-It's main goal is to gather some assorted notes on Alan.
+It's goal is to gather some assorted notes on Alan, mainly related to the Alan source code, Alan internals and other technical stuff, but I'll also include some general information on Alan, and links to useful resources.
 
 # About Alan IF
 
 - https://www.alanif.se/
 - https://bitbucket.org/alanif/alan
 
-From [IFWiki]'s [Alan page]:
+From [the Alan page on IFWiki][IFWiki Alan]:
 
 > An acronym for __Adventure LANguage__, Alan is an authoring system designed to make it easier for people unfamiliar with programming to write IF, or text-adventure games. It was created by Thomas Nilsson and Göran Forslund in 1985 and is continuously updated and maintained by Thomas Nilsson.
 
@@ -47,19 +47,15 @@ Written by Anssi Räisänen. Current version: v2.1.
 The _Alan Standard Library_  is a set of preprogrammed basic verbs and classes to start building your own adventures. The standard library is not included with the ALAN programming system and must be downloaded separately.
 
 
-[Alan website]: https://www.alanif.se/ "Visit Alan official website"
-
-
-
-
-
 <!-----------------------------------------------------------------------------
                                REFERENCE LINKS                                
 ------------------------------------------------------------------------------>
 
+[Alan website]: https://www.alanif.se/ "Visit Alan official website"
 [Alan page]: http://www.ifwiki.org/index.php/Alan "View the full article on IFWiki"
 [Alan-IF discussion group at Yahoo]: https://groups.yahoo.com/neo/groups/alan-if/info "Visit Alan-IF discussion group main page at Yahoo Groups"
-[IFWiki]: http://www.ifwiki.org "Visit IFWiki.org, the Interactive Fiction Wiki"
+
+[IFWiki Alan]: http://www.ifwiki.org/index.php/Alan "View the full article on IFWiki"
 
 
 <!-- EOF -->
