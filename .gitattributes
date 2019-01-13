@@ -1,0 +1,136 @@
+################################################################################
+# Tristano Ajmone's unofficial Alan IF Wiki:                                   #
+# https://github.com/tajmone/alan/wiki                                         #
+################################################################################
+
+# Set Git's default behaviour to text-files autodetection, in case users don't
+# have `core.autocrlf` set:
+* text=auto
+
+# ==============================================================================
+#                      File Extensions Setting: Text/Binary                     
+# ==============================================================================
+# Explicitly declare all used file extensions as either text or binary, and tell
+# Git how to handle line-endings normalization.
+
+## ==========
+## Alan Files
+## ==========
+*.a3c      binary
+*.alan     text
+*.i        text
+*.ifid     text
+
+## ===================
+## Documentation files
+## ===================
+*.adoc       text
+*.asciidoc   text
+*.docx       binary
+*.markdown   text
+*.md         text
+*.odt        binary
+*.pdf        binary
+*.txt        text
+*README*     text
+COPYING      text
+LICENSE      text
+
+## ===================
+## Configuration files
+## ===================
+*.cnf          text
+*.conf         text
+*.config       text
+*.ini          text
+*.prefs        text
+.editorconfig  text
+## -------------
+## Git settings:
+## -------------
+.gitattributes text
+.gitconfig     text
+.gitignore     text
+.gitmodules    text
+
+## =============
+## Shell scripts
+## =============
+*.bat      text eol=crlf
+*.com      text eol=crlf
+*.sh       text eol=lf
+*.ps1      text eol=crlf
+
+## ======================
+## IMAGE & GRAPHICS FILES
+## ======================
+*.ai         binary
+*.bmp        binary
+*.eps        binary
+*.gif        binary
+*.ico        binary
+*.jng        binary
+*.jp2        binary
+*.jpeg       binary
+*.jpg        binary
+*.jpx        binary
+*.jxr        binary
+*.pdf        binary
+*.png        binary
+*.psb        binary
+*.psd        binary
+*.svg        binary
+*.svgz       binary
+*.tif        binary
+*.tiff       binary
+*.wbmp       binary
+*.webp       binary
+
+## ==============
+## ZIP/ARCHIVES
+## ==============
+*.7z       binary
+*.gz       binary
+*.jar      binary
+*.rar      binary
+*.tar      binary
+*.zip      binary
+
+
+# ==============================================================================
+#                                GitHub Linguist                                
+# ==============================================================================
+# Just some Linguist settings, hoping that the Wiki will highlight correctly
+# the code blocks syntax on various Git hosting services (or at least don't
+# highlight them wrongly).
+#
+# https://github.com/github/linguist
+#
+# Manually define/override some extension so that GitHub's Linguist library can
+# use proper syntax highlighting on GitHub's WebUI.
+#
+# Supported IF Syntaxes by Linguist:
+# =================================
+# https://github.com/github/linguist/blob/master/lib/linguist/languages.yml
+# 
+# - Alan:     not supported
+# - Inform 6: not supported
+# - Inform 7: supported as "Inform 7" and "Inform7" (ext: ".ni", ".i7x")
+
+## =================
+## Alan Source Files
+## =================
+# Even if Alan syntax is not currently supported, hopefully these settings
+# might prevent wrong syntax guesses, or become relevant in the future.
+## -------------------------
+## GitHub Linguist Settings:
+## -------------------------
+*.alan    linguist-language=Alan
+*.i       linguist-language=Alan
+## -------------------------
+## GitLab Linguist Settings:
+## -------------------------
+*.alan    gitlab-language=Alan
+*.i       gitlab-language=Alan
+
+# EOF #
