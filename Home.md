@@ -1,0 +1,65 @@
+Welcome to the (unofficial) Alan IF Wiki...
+
+
+-----
+
+**Table of Contents**
+
+<!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="only_ascii" uri_encoding="true" levels="1,2,3" -->
+
+- [About This Wiki](#about-this-wiki)
+- [About Alan IF](#about-alan-if)
+- [The Alan Standard Library](#the-alan-standard-library)
+
+<!-- /MarkdownTOC -->
+
+-----
+
+# About This Wiki
+
+This is Tristano's personal Wiki on Alan Interactive Fiction Language v3.
+It's main goal is to gather some assorted notes on Alan.
+
+# About Alan IF
+
+- https://www.alanif.se/
+- https://bitbucket.org/alanif/alan
+
+From [IFWiki]'s [Alan page]:
+
+> An acronym for __Adventure LANguage__, Alan is an authoring system designed to make it easier for people unfamiliar with programming to write IF, or text-adventure games. It was created by Thomas Nilsson and Göran Forslund in 1985 and is continuously updated and maintained by Thomas Nilsson.
+
+
+From the [Alan website]:
+
+> Alan consists of a programming language and a set of tools to support working in that language to create games. The tools include a compiler, various flavours of runners/interpreters, a completely integrated development environment, a map generator and more.
+> 
+> Alan is in the final stages in moving towards version 3, and has entered beta state. \[...\] Alan V3 is now ready for supported production work.
+
+# The Alan Standard Library
+
+- https://www.alanif.se/information/library
+- https://github.com/AnssiR66/AlanStdLib (new official repo)
+- https://bitbucket.org/alanif/alanlib
+
+Written by Anssi Räisänen. Current version: v2.1.
+
+The _Alan Standard Library_  is a set of preprogrammed basic verbs and classes to start building your own adventures. The standard library is not included with the ALAN programming system and must be downloaded separately.
+
+
+[Alan website]: https://www.alanif.se/ "Visit Alan official website"
+
+
+
+
+
+<!-----------------------------------------------------------------------------
+                               REFERENCE LINKS                                
+------------------------------------------------------------------------------>
+
+[Alan page]: http://www.ifwiki.org/index.php/Alan "View the full article on IFWiki"
+[Alan-IF discussion group at Yahoo]: https://groups.yahoo.com/neo/groups/alan-if/info "Visit Alan-IF discussion group main page at Yahoo Groups"
+[IFWiki]: http://www.ifwiki.org "Visit IFWiki.org, the Interactive Fiction Wiki"
+
+
+<!-- EOF -->
