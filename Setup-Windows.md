@@ -27,7 +27,12 @@ Guidelines on how to setup MS Windows OS to build Alan.
 
 # Introduction
 
-The Alan project currently supports building with [Cygwin] only, but I'm trying to make it work also with [MSYS2].
+The Alan project is currently designed to support building with [Cygwin] only, but I'm trying to make it work also with [MSYS2].
+
+Overall, setting up Windows for the Alan project, with all the third party tools, requires some complicate steps, partly due to the requirements of some very old third party tools, and partly to the lack of clear setup guidelines in the project.
+
+Although it might be reasonable to expect that contributors to Alan (which is a programming language) would have enough skills and experience to deal with such problems, on the other hand easier access to the project would incentivate active contributions in various areas of the project, or building third party tools which might require accessing part of its source code.
+
 
 -------------------------------------------------------------------------------
 
@@ -124,15 +129,17 @@ make CGREEN=no
 
 Windows 10 introduces [WSL]  (Windows Subsystem for Linux), a compatibility layer for running Linux binary executables (in ELF format) natively.
 
-Since Windows can interact with WSL, allowing to mix in the same toolchain usage of native Windows tools and tools from a Linux distro running under WSL, the WSL subsystem could be helpful in setting up the Alan work environment under Windows, especially for those third party tools which might prove hard to setup under Cygwin or MSYS2.
+Since Windows and WSL can interact with each other via Virtual File System (VFS) bridging, allowing to mix in the same toolchain usage of native Windows tools and tools from a Linux distro running under WSL, the WSL subsystem could be helpful in setting up the Alan work environment under Windows, especially for those third party tools which might prove hard to setup under Cygwin or MSYS2.
 
 It's definitely a path worth exploring.
 
 ## WSL References
 
 - [WSL Documentation] — at MS Docs.
+    + [WSL interoperability with Windows]
 - [Wikipedia » WSL]
 - [Fun with the Windows Subsystem for Linux] — Windows Blogs article, 2016.
+- [WSL File System Support] —  MSDN Developer Blog, 2016.
 
 <!-----------------------------------------------------------------------------
                                REFERENCE LINKS                                
@@ -155,6 +162,8 @@ It's definitely a path worth exploring.
 [WSL Documentation]: https://docs.microsoft.com/en-us/windows/wsl/about "Windows Subsystem for Linux Documentation at Microsoft Docs"
 [Wikipedia » WSL]: https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux
 [Fun with the Windows Subsystem for Linux]: https://blogs.windows.com/buildingapps/2016/07/22/fun-with-the-windows-subsystem-for-linux/
+[WSL File System Support]: https://blogs.msdn.microsoft.com/wsl/2016/06/15/wsl-file-system-support/ "Read article on MSDN Developer Blog"
+[WSL interoperability with Windows]: https://docs.microsoft.com/en-us/windows/wsl/interop "Read article at Microsoft Docs"
 
 <!-- Issues -->
 
