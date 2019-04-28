@@ -35,8 +35,9 @@ Here are some notes on how it was done, and the current limitations. For more de
     - [glkterm](#glkterm)
     - [curses](#curses)
     - [Others](#others)
-    - [Missing Dependencies](#missing-dependencies)
-        - [CGreen](#cgreen)
+- [Missing Dependencies](#missing-dependencies)
+    - [CGreen](#cgreen)
+        - [Porting the Cygwin Script to MSYS2](#porting-the-cygwin-script-to-msys2)
 
 <!-- /MarkdownTOC -->
 
@@ -167,14 +168,14 @@ CURSESLIB = -lncurses
 There are also some
 
 
-## Missing Dependencies
+# Missing Dependencies
 
 
-### CGreen
+## CGreen
 
 Currently, there is no CGreen package for MSYS2, so installing it will require some manual efforts.
 
-See the following issues for some guidelines on how to set it up under Windows:
+See the following issues for some guidelines on how to set up CGreen under Windows (so far, no one seems to have successfully installed it, but partial results were achieved):
 
 - https://github.com/cgreen-devs/cgreen/issues/188
 - https://github.com/cgreen-devs/cgreen/issues/131
@@ -184,6 +185,20 @@ Otherwise, failing to install it, you can always build Alan without using CGreen
 ```
 make CGREEN=no
 ```
+
+### Porting the Cygwin Script to MSYS2
+
+As mentioned in the Alan setup instructions, there's a **cgreen-cygport** script to install CGreen under Cygwin:
+
+- https://github.com/cgreen-devs/cgreen-cygport 
+
+The ideal solution would be to adapt this to work under MSYS2, or even better to create an MSYS2 pacman package for CGreen.
+
+For more information on how to port Cygwin scripts and packages to MSYS2, and regarding the differences between the two systems, refer to the [MSYS2 Wiki]:
+
+- [How does MSYS2 differ from Cygwin]
+- [Porting]
+- [Creating Packages]
 
 
 <!-----------------------------------------------------------------------------
