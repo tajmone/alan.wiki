@@ -23,7 +23,7 @@ Cygwin is the official Windows build tool in the Alan project.
 
 # Introduction
 
-The Alan project is currently designed to support building with [Cygwin] only.
+The Alan project is currently designed to support only [Cygwin] as the official way building to build under Windows (although MSYS2 Makefiles are now available, and mostly work).
 
 Overall, setting up Windows for the Alan project, with all the third party tools, requires some complicate steps, partly due to the requirements of some very old third party tools, and partly to the lack of clear setup guidelines in the project.
 

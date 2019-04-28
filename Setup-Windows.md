@@ -19,7 +19,7 @@ Guidelines on how to setup MS Windows OS to build Alan.
 
 # Cygwin vs MSYS2 vs WSL
 
-The Alan project is currently designed to support building with [Cygwin] _only_, but I'm trying to make it work also with [MSYS2], and looking into exploiting WSL (Windows Subsystem for Linux) too.
+Currently the official way to build the Alan project on Windows is via [Cygwin] _only_, but Makefiles for [MSYS2] are now also available (although some dependencies are missing). I'm also looking into exploiting WSL (Windows Subsystem for Linux) for building Alan by bridging Windows and Linux tools.
 
 You'll find a dedicated Wiki page for each setup method:
 

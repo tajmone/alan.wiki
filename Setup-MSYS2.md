@@ -1,6 +1,6 @@
 # Compiling Alan Under Windows via MSYS2
 
-Currently the Alan project doesn't provide makefiles for MSYS2 (Mingw). See my issue on this:
+Now the Alan project offers Makefiles for MSYS2 (Mingw). See my issue on this:
 
 - https://bitbucket.org/alanif/alan/issues/2/add-msys2-support
 
@@ -11,12 +11,10 @@ I've managed to successfully build Alan via MSYS under Win10 x64:
 - [x]  `winalan.exe`
 - [ ]  `winarun.exe` (failed to build)
 
-Here are some notes on how it was done. But see also my pull request with the proposed changes. You can also pull all the required Makefiles and changes from my branches:
+Here are some notes on how it was done, and the current limitations. For more details, refer to my issue and pull requests:
 
 - https://bitbucket.org/tajmone/alan/src/msys2-support/
 - https://github.com/tajmone/alan/tree/msys2-support
-
-I've created a [pull request on the upstream project][PR #2] a few months ago, but it hasn't been merged or reviewed yet.
 
 > **WIP NOTE** — This page is still pretty much a draft under construction.
 
@@ -29,12 +27,16 @@ I've created a [pull request on the upstream project][PR #2] a few months ago, b
 - [Why MSYS2?](#why-msys2)
 - [Using MinGW 32 Under MSYS2 x64](#using-mingw-32-under-msys2-x64)
 - [Buidling Alan](#buidling-alan)
-    - [Missing MinGW Makefiles](#missing-mingw-makefiles)
-    - [Various Build Error](#various-build-error)
-        - [Missing MinGW32 Windres](#missing-mingw32-windres)
-        - [Missing glk.h](#missing-glkh)
     - [Compiling ARun](#compiling-arun)
-    - [CGreen](#cgreen)
+- [Notes on Build Errors](#notes-on-build-errors)
+    - [Missing MinGW32 Windres](#missing-mingw32-windres)
+- [Problems Compiling WinArun](#problems-compiling-winarun)
+    - [Missing glk.h](#missing-glkh)
+    - [glkterm](#glkterm)
+    - [curses](#curses)
+    - [Others](#others)
+    - [Missing Dependencies](#missing-dependencies)
+        - [CGreen](#cgreen)
 
 <!-- /MarkdownTOC -->
 
@@ -75,45 +77,25 @@ You'll find all the compiled binaries in the `bin/` folder:
 - `alan.exe`
 
 
-## Missing MinGW Makefiles
-
-To enable MSYS2 support, you'll need to copy and every `Makefile.cygwin` in the repository and rename it to `Makefile.Mingw`, and probably do some adaptation work. This will allow make to detect MSYS2's MinGW shell and load the correct make files accordingly. The original Cygwin make files should work out of the box under MSYS2, unless some dependencies are missing.
-
-Also, you'll need to adapt the `Makefile`s to work with MSYS2 shell by ensuring the `else` part will look for a `Makefile.Mingw`:
-
-```makefile
-else
-  ifeq ($(findstring MINGW, $(shell uname)), MINGW)
-  include Makefile.Mingw
-  else
-    include Makefile.$(shell uname)
-  endif
-endif
-```
-
-Just check my branches that add MSYS2 support:
-
-- https://bitbucket.org/tajmone/alan/src/msys2-support/
-- https://github.com/tajmone/alan/tree/msys2-support
-
-On this question, see my issue and pull request on Alan repository:
-
-- [Issue #2] _Add MSYS2 Support_ (2019-02-22) — unanswered.
-- [PR #2] _Msys2 support_ (2019‑02‑22) — unmerged.
-
-In the above pull request you can find all the fixes to build under MSYS2.
-
 For more information on how to port Cygwin scripts and packages to MSYS2, and regarding the differences between the two systems, refer to the MSYS2 Wiki:
 
 - [How does MSYS2 differ from Cygwin]
 - [Porting]
 - [Creating Packages]
 
-## Various Build Error
+## Compiling ARun
+
+To build only the ARun interpreter, open the MSYS2 mingw32 shell, CD to `interpreter/` and type:
+
+    make CGREEN=no 
+
+You'll find the `arun.exe` in the same folder soon after, plus a copy in the root `bin/` folder.
+
+# Notes on Build Errors
 
 Here's a list of errors I've encountered with MYSY2, and the fixes I've found (if any).
 
-### Missing MinGW32 Windres
+## Missing MinGW32 Windres
 
 When building the whole project I got an error for a missing `i686-w64-mingw32-windres` tool:
 
@@ -128,9 +110,13 @@ WINDRES = windres
 ```
 
 
-### Missing glk.h
+# Problems Compiling WinArun
 
-Running `make CGREEN=no` still gave me an error of a missing "glk.h" header:
+I haven't manged to build WinArun, due to various errors and missing dependencies. Here are some notes...
+
+## Missing glk.h
+
+Running `make CGREEN=no` still gave me an error of a missing "`glk.h`" header:
 
 ```
 gcc   -funsigned-char -g -Wall -I/glkterm -DHAVE_GLK -DBUILD=   -MMD -o .glkarun/glkstart.o -c glkstart.c
@@ -139,18 +125,52 @@ glkstart.c:21:10: fatal error: glk.h: No such file or directory
           ^~~~~~~
 ```
 
-Not sure why I get this error, but the binary files compile all the same.
+Not sure why I get this error, but most binary files compile all the same, so it's affecting only compilation of WinArun.
 
-## Compiling ARun
+By dropping the Glk headers into `interpreter/` the error goes away — but that's definitely not the way it was meant to be setup. The Glk headers can be found here:
 
-To build ARun just copy and rename `interpreter/Makefile.cygwin` to `interpreter/Makefile.Mingw`, open the MSYS2 mingw32 shell, CD to `interpreter/` and type:
+- https://eblong.com/zarf/glk/
 
-    make CGREEN=no 
+## glkterm
 
-You'll find the `arun.exe` in the same folder soon after.
+Even with the Glk headers in place I got an error regarding missing glkterm:
+
+```
+C:/tools/msys64/mingw32/bin/../lib/gcc/i686-w64-mingw32/7.4.0/../../../../i686-w64-mingw32/bin/ld.exe: cannot find -lglkterm
+```
+
+I'm not sure how this can be fixed, but you can find glkterm here:
+
+- https://github.com/erkyrath/glkterm
+
+I couldn't get it to compile at all under MSYS2, so I guess the problem is that you need to build and install this library.
+
+## curses
+
+I also got errors regarding curses:
+
+```
+C:/tools/msys64/mingw32/bin/../lib/gcc/i686-w64-mingw32/7.4.0/../../../../i686-w64-mingw32/bin/ld.exe: cannot find -lcurses
+collect2.exe: error: ld returned 1 exit status
+```
+
+This can be fixed by editing the `interpreter/Makefile.Mingw` and telling MinGW to use ncurses instead.:
+
+```makefile
+# CURSESLIB = -lcurses
+CURSESLIB = -lncurses
+```
 
 
-## CGreen
+## Others
+
+There are also some
+
+
+## Missing Dependencies
+
+
+### CGreen
 
 Currently, there is no CGreen package for MSYS2, so installing it will require some manual efforts.
 
@@ -164,7 +184,6 @@ Otherwise, failing to install it, you can always build Alan without using CGreen
 ```
 make CGREEN=no
 ```
-
 
 
 <!-----------------------------------------------------------------------------
