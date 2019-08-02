@@ -1,4 +1,4 @@
-Welcome to the (unofficial) Alan IF Wiki...
+Welcome to Tristano's personal (and unofficial) Wiki on Alan IF...
 
 
 -----
@@ -17,12 +17,17 @@ Welcome to the (unofficial) Alan IF Wiki...
 
 # About This Wiki
 
-This is Tristano's personal Wiki on Alan Interactive Fiction Language v3.
+This is [Tristano Ajmone]'s personal Wiki on Alan Interactive Fiction Language v3.
 It's goal is to gather some assorted notes on Alan, mainly related to the Alan source code, Alan internals and other technical stuff, but I'll also include some general information on Alan, and links to useful resources.
+
+For the official Alan IF Wiki. visit:
+
+- https://github.com/alan-if/alan/wiki
 
 # About Alan IF
 
 - https://www.alanif.se/
+- https://github.com/alan-if/alan
 - https://bitbucket.org/alanif/alan
 
 From [the Alan page on IFWiki][IFWiki Alan]:
@@ -51,11 +56,20 @@ The _Alan Standard Library_  is a set of preprogrammed basic verbs and classes t
                                REFERENCE LINKS                                
 ------------------------------------------------------------------------------>
 
+<!-- ALAN -->
+
 [Alan website]: https://www.alanif.se/ "Visit Alan official website"
 [Alan page]: http://www.ifwiki.org/index.php/Alan "View the full article on IFWiki"
 [Alan-IF discussion group at Yahoo]: https://groups.yahoo.com/neo/groups/alan-if/info "Visit Alan-IF discussion group main page at Yahoo Groups"
 
 [IFWiki Alan]: http://www.ifwiki.org/index.php/Alan "View the full article on IFWiki"
 
+<!-- people and organizations -->
+
+[Alan IF Development team]: https://github.com/alan-if "Visit the Alan Interactive Fiction Development team organization on GitHub"
+
+[Anssi Räisänen]: https://github.com/AnssiR66 "View Anssi Räisänen's GitHub profile"
+[Tristano Ajmone]: https://github.com/tajmone "View Tristano Ajmone's GitHub profile"
+[Thomas Nilefalk]: https://github.com/thoni56 "View Thomas Nilefalk's GitHub profile"
 
 <!-- EOF -->

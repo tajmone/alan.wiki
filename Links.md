@@ -23,7 +23,8 @@ Some useful Alan links.
 
 - [www.alanif.se] — Alan website.
 - [Alan-IF discussion group at Yahoo]
-- [Alan IF source repository] on Bitbucket
+- [Alan IF source repository on Bitbucket]
+- [Alan IF source repository on GitHub]
 - [Alan IF Documentation Project] on GitHub
 - [Alan IF Development team] organization on GitHub
 
@@ -77,7 +78,8 @@ Still in Alpha stage, but fully usable for production work.
 
 [Alan IF Development team]: https://github.com/alan-if "View the Alan IF organization profile on GitHub"
 [Alan IF Documentation Project]: https://github.com/alan-if/alan-docs "Visit the project on GitHub"
-[Alan IF source repository]: https://bitbucket.org/alanif/alan "Visit the official Alan repository at Bitbucket.org"
+[Alan IF source repository on Bitbucket]: https://bitbucket.org/alanif/alan "Visit the official Alan repository on Bitbucket"
+[Alan IF source repository on GitHub]: https://github.com/alan-if/alan "Visit the official Alan repository on GitHub"
 [Alan website]: https://www.alanif.se/ "Visit Alan official website"
 [Alan-IF discussion group at Yahoo]: https://groups.yahoo.com/neo/groups/alan-if/info "Visit Alan-IF discussion group main page at Yahoo Groups"
 [AlanIDE]: https://www.alanif.se/download-alan-v3/alanide "Go to the AlanIDE download page"
