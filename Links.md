@@ -65,9 +65,9 @@ Most of these Alan addons were created by Stephen Griffiths, and support Alan v3
 
 #### Sublime Alan
 
-- https://github.com/tajmone/sublime-alan
+- https://github.com/tajmone/sublime-alan-if
 
-Sublime Text 3 package for Alan v3, by Tristano Ajmone.
+Sublime Text 4 package for Alan v3, by Tristano Ajmone.
 Still in Alpha stage, but fully usable for production work.
 
 <!-----------------------------------------------------------------------------
